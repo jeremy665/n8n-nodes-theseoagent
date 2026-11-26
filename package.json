@@ -1,0 +1,67 @@
+{
+  "name": "n8n-nodes-theseoagent",
+  "version": "1.0.0",
+  "description": "n8n community node for The SEO Agent: keyword research with real search data, deep SEO audits, fact-checked article generation and native CMS publishing over the public REST API.",
+  "license": "MIT",
+  "homepage": "https://www.theseoagent.ai/connect/n8n",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremy665/n8n-nodes-theseoagent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jeremy665/n8n-nodes-theseoagent/issues"
+  },
+  "author": {
+    "name": "The SEO Agent",
+    "email": "jeremy@theseoagent.ai"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "seo",
+    "keyword-research",
+    "seo-audit",
+    "autoblogging",
+    "content-generation",
+    "theseoagent"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "!dist/tsconfig.tsbuildinfo",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "smoke": "node scripts/smoke.mjs",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/TheSeoAgentApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/TheSeoAgent/TheSeoAgent.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.55.5",
+    "eslint": "9.32.0",
+    "n8n-workflow": "^2.16.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  }
+}
